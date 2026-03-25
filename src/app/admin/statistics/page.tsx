@@ -69,8 +69,8 @@ export default function StatisticsPage() {
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" />
             <XAxis dataKey="date" tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 12 }} tickFormatter={formatM} />
-            <Tooltip formatter={(v: number) => formatVND(v)} labelStyle={{ fontWeight: 600 }} />
+            <YAxis tick={{ fontSize: 12 }} tickFormatter={(v: any) => formatM(Number(v))} />
+            <Tooltip formatter={(v: any) => formatVND(Number(v))} labelStyle={{ fontWeight: 600 }} />
             <Legend />
             <Area type="monotone" dataKey="revenue" name="Doanh thu" stroke="#3B82F6" strokeWidth={2.5} fill="url(#revGrad2)" />
             <Area type="monotone" dataKey="profit"  name="Lợi nhuận" stroke="#10B981" strokeWidth={2.5} fill="url(#profitGrad)" />
@@ -86,9 +86,9 @@ export default function StatisticsPage() {
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={revenueByProduct} layout="vertical" margin={{ left: 10, right: 20, top: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" horizontal={false} />
-              <XAxis type="number" tick={{ fontSize: 11 }} tickFormatter={formatM} />
+              <XAxis type="number" tick={{ fontSize: 11 }} tickFormatter={(v: any) => formatM(Number(v))} />
               <YAxis type="category" dataKey="model" tick={{ fontSize: 11 }} width={120} />
-              <Tooltip formatter={(v: number) => formatVND(v)} />
+              <Tooltip formatter={(v: any) => formatVND(Number(v))} />
               <Bar dataKey="revenue" name="Doanh thu" fill="#3B82F6" radius={[0, 6, 6, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -100,14 +100,14 @@ export default function StatisticsPage() {
           <ResponsiveContainer width="100%" height={200}>
             <PieChart>
               <Pie data={salesByChannel} dataKey="orders" nameKey="channel"
-                cx="50%" cy="50%" outerRadius={90} label={({ channel, percent }) => `${channel} ${(percent * 100).toFixed(0)}%`}
+                cx="50%" cy="50%" outerRadius={90} label={(props: any) => `${props.channel} ${(Number(props.percent) * 100).toFixed(0)}%`}
                 labelLine={false}
               >
                 {salesByChannel.map((entry, i) => (
                   <Cell key={i} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number, name: string) => [v + ' đơn', name]} />
+              <Tooltip formatter={(v: any, name: any) => [v + ' đơn', name]} />
             </PieChart>
           </ResponsiveContainer>
           {/* Legend */}

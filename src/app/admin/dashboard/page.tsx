@@ -96,8 +96,8 @@ export default function DashboardPage() {
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="#F3F4F6" />
               <XAxis dataKey="date" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => formatM(v)} />
-              <Tooltip formatter={(v: number) => formatVND(v)} labelStyle={{ fontWeight: 600 }} />
+              <YAxis tick={{ fontSize: 12 }} tickFormatter={(v: any) => formatM(Number(v))} />
+              <Tooltip formatter={(v: any) => formatVND(Number(v))} labelStyle={{ fontWeight: 600 }} />
               <Area type="monotone" dataKey="revenue" stroke="#3B82F6" strokeWidth={2.5} fill="url(#revGrad)" />
             </AreaChart>
           </ResponsiveContainer>
